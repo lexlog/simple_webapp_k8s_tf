@@ -1,0 +1,67 @@
+app:
+  name: simplewebapp-flask
+  port: 5000
+
+deployment:
+  # Used only when hpa.enabled is false; the HPA manages replicas otherwise.
+  replicas: 1
+
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  cpuTargetUtilization: 80
+
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+
+container:
+  name: flask-container
+  image: your-registry/simplewebapp
+  image_tag: "latest"
+  pullPolicy: IfNotPresent
+
+probes:
+  liveness:
+    path: /health
+    periodSeconds: 30
+    initialDelaySeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /ready
+    periodSeconds: 10
+    initialDelaySeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
+
+service:
+  port: 80
+  type: LoadBalancer
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+configMap:
+  data:
+    API_BASE_URL: "https://api.example.com"
+    LOG_LEVEL: "INFO"
+    MAX_CONNECTIONS: "10"
+
+secrets:
+  # The chart can create a Secret from the values below. For anything beyond a
+  # demo, prefer a secret manager (External Secrets, SOPS, Sealed Secrets) and
+  # set create=false plus existingSecret=<secret-name>.
+  create: true
+  existingSecret: ""
+  # Values must be base64-encoded: echo -n 'value' | base64
+  # These placeholders decode to "replace-me" and MUST be changed.
+  data:
+    SECRET_KEY: "cmVwbGFjZS1tZQ=="
+    DB_PASSWORD: "cmVwbGFjZS1tZQ=="
