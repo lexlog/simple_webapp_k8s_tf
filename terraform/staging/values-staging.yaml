@@ -1,0 +1,37 @@
+deployment:
+  # Used only when hpa.enabled is false; the HPA manages replicas otherwise.
+  replicas: 1
+
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  cpuTargetUtilization: 80
+
+container:
+  image: your-registry/simplewebapp
+  image_tag: "latest"
+  pullPolicy: IfNotPresent
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+configMap:
+  data:
+    API_BASE_URL: "https://staging.simplewebapp.com"
+    LOG_LEVEL: "DEBUG"
+    MAX_CONNECTIONS: "10"
+
+secrets:
+  create: true
+  existingSecret: ""
+  # Placeholders decode to "replace-me". Override these in a private values
+  # file or use a secret manager instead of committing real values.
+  data:
+    SECRET_KEY: "cmVwbGFjZS1tZQ=="
+    DB_PASSWORD: "cmVwbGFjZS1tZQ=="

@@ -1,0 +1,11 @@
+# Example Terraform variables for AWS infrastructure.
+# Copy this file to terraform.tfvars and adjust the values.
+
+# Cluster configuration
+cluster_name       = "simple-eks-cluster"
+kubernetes_version = "1.36"
+aws_region         = "eu-west-1"
+
+# Restrict public access to the Kubernetes API endpoint in real deployments,
+# for example to your office or VPN CIDR.
+# cluster_public_access_cidrs = ["203.0.113.10/32"]

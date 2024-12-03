@@ -1,0 +1,5 @@
+# Example Terraform variables for the cluster addons.
+# Copy this file to terraform.tfvars and adjust the values.
+
+cluster_name = "simple-eks-cluster"
+aws_region   = "eu-west-1"
